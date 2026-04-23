@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photo Home</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#f5f7fb;
+}
+
+/* TOPBAR */
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 20px;
+background:white;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.brand{
+font-weight:bold;
+color:#2563eb;
+font-size:20px;
+}
+
+/* MENU */
+.menu{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.menu a{
+text-decoration:none;
+color:#333;
+font-size:14px;
+cursor:pointer;
+}
+
+/* CART BUTTON */
+.cart-btn{
+background:#2563eb;
+color:white;
+padding:8px 12px;
+border-radius:8px;
+cursor:pointer;
+font-size:14px;
+display:flex;
+align-items:center;
+gap:5px;
+}
+
+.cart-btn span{
+background:white;
+color:#2563eb;
+padding:2px 6px;
+border-radius:50%;
+font-size:12px;
+font-weight:bold;
+}
+
+/* HERO */
+.hero{
+background:linear-gradient(135deg,#2563eb,#1e40af);
+color:white;
+text-align:center;
+padding:80px 20px;
+}
+
+.hero h1{
+font-size:30px;
+margin-bottom:10px;
+}
+
+.hero p{
+max-width:700px;
+margin:auto;
+opacity:0.9;
+}
+
+.cta{
+display:inline-block;
+margin-top:20px;
+background:white;
+color:#2563eb;
+padding:12px 20px;
+border-radius:10px;
+text-decoration:none;
+font-weight:bold;
+}
+
+/* PRODUCTS */
+.container{
+padding:20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+text-align:center;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+}
+
+.card h3{
+margin:10px 0;
+}
+
+.card p{
+color:#2563eb;
+font-weight:bold;
+}
+
+.card button{
+width:100%;
+padding:10px;
+background:#2563eb;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+/* FOOTER */
+.footer{
+background:#0f172a;
+color:white;
+padding:50px 20px;
+margin-top:40px;
+}
+
+.footer-container{
+max-width:1000px;
+margin:auto;
+text-align:center;
+}
+
+.footer h2{
+color:#2563eb;
+margin-bottom:10px;
+}
+
+.footer p{
+color:#cbd5e1;
+font-size:14px;
+line-height:1.6;
+}
+
+/* CONTACT POPUP */
+.contact-box{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+justify-content:center;
+align-items:center;
+}
+
+.contact-content{
+background:white;
+padding:20px;
+border-radius:10px;
+text-align:center;
+width:250px;
+}
+
+.contact-content button{
+margin-top:10px;
+padding:8px 15px;
+border:none;
+background:#2563eb;
+color:white;
+cursor:pointer;
+border-radius:5px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+    <div class="brand">Photo Home</div>
+
+    <div class="menu">
+        <a href="#">Home</a>
+        <a onclick="scrollFooter()">About Us</a>
+        <a onclick="openContact()">Contact</a>
+
+        <!-- CART BUTTON -->
+        <div class="cart-btn" onclick="goCart()">
+            🛒 Cart <span id="cartCount">0</span>
+        </div>
+    </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Your Photos. Our Craft. One Perfect Creation.</h1>
+    <p>At PhotoHome, we transform your memories into premium-quality custom products that last forever.</p>
+    <a href="#products" class="cta">✨ Explore Collection</a>
+</div>
+
+<!-- PRODUCTS -->
+<div class="container">
+    <div id="products" class="grid"></div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer" id="footer">
+    <div class="footer-container">
+        <h2>PhotoHome</h2>
+        <p>
+            We specialize in turning your memories into premium custom products like frames, mugs, cushions,
+            bottles, shirts, and more. Our goal is to deliver quality and creativity at your doorstep.
+        </p>
+        <p>📞 03338181082 | 📧 photohome92@gmail.com</p>
+        <p>© 2026 PhotoHome. All rights reserved.</p>
+    </div>
+</div>
+
+<!-- CONTACT BOX -->
+<div class="contact-box" id="contactBox">
+    <div class="contact-content">
+        <h3>Contact Us</h3>
+        <p>📞 03338181082</p>
+        <p>📧 photohome92@gmail.com</p>
+        <button onclick="closeContact()">Close</button>
+    </div>
+</div>
+
+<script>
+const products = [
+{name:"Mirror Frames",price:2000,img:"images/mirrorframes.jpg"},
+{name:"Magic Mirror Frames",price:2000,img:"images/magicmirror.jpg"},
+{name:"White Mug",price:799,img:"images/whitemug.jpg"},
+{name:"Colour Mugs",price:1099,img:"images/colormug.jpg"},
+{name:"Heart Mug",price:1199,img:"images/heartmug.jpg"},
+{name:"Magic Mug",price:1199,img:"images/magicmug.jpg"},
+{name:"White Shirt",price:799,img:"images/whiteshirt.jpg"},
+{name:"Colour Shirt",price:1499,img:"images/colorshirt.jpg"},
+{name:"Flyers",price:699,img:"images/flyers.jpg"},
+{name:"Visiting Cards",price:1999,img:"images/visitingcard.jpg"},
+{name:"Canvas Print",price:1399,img:"images/canvas.jpg"},
+{name:"Framed Canvas",price:1599,img:"images/framedcanvas.jpg"},
+{name:"Birthday Cards",price:499,img:"images/birthdaycard.jpg"},
+{name:"Lunch Box",price:699,img:"images/lunchbox.jpg"},
+{name:"Water Bottle",price:899,img:"images/waterbottle.jpg"},
+{name:"Temp Bottle",price:1499,img:"images/tempbottle.jpg"},
+{name:"Wallet",price:1299,img:"images/wallet.jpg"},
+{name:"Keyring",price:499,img:"images/keyring.jpg"},
+{name:"Chain",price:499,img:"images/chain.jpg"},
+{name:"Ring",price:245,img:"images/ring.jpg"},
+{name:"Album",price:999,img:"images/album.jpg"},
+{name:"Printed Album",price:9999,img:"images/printedalbum.jpg"},
+{name:"Cushion",price:749,img:"images/cushion.jpg"},
+{name:"Magic Cushion",price:999,img:"images/magiccushion.jpg"},
+{name:"Phone Cover",price:999,img:"images/phonecover.jpg"},
+{name:"Small Frame",price:899,img:"images/smallframe.jpg"},
+{name:"LED Frame",price:2499,img:"images/ledframe.jpg"}
+];
+
+let box = document.getElementById("products");
+
+products.forEach(p=>{
+box.innerHTML += `
+<div class="card">
+<img src="${p.img}">
+<h3>${p.name}</h3>
+<p>₹${p.price}</p>
+<button onclick="addCart('${p.name}',${p.price})">Add to Cart</button>
+</div>
+`;
+});
+
+/* CART */
+function addCart(name,price){
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+cart.push({name,price,qty:1});
+localStorage.setItem("cart",JSON.stringify(cart));
+updateCartCount();
+alert("Added to Cart");
+}
+
+function updateCartCount(){
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+document.getElementById("cartCount").innerText = cart.length;
+}
+
+function goCart(){
+window.location.href = "cart.html";
+}
+
+/* CONTACT */
+function openContact(){
+document.getElementById("contactBox").style.display="flex";
+}
+
+function closeContact(){
+document.getElementById("contactBox").style.display="none";
+}
+
+/* FOOTER SCROLL */
+function scrollFooter(){
+document.getElementById("footer").scrollIntoView({behavior:"smooth"});
+}
+
+/* INIT */
+updateCartCount();
+</script>
+
+</body>
+</html>

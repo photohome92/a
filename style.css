@@ -1,0 +1,262 @@
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:#f5f7fb;
+color:#111;
+}
+
+/* ================= TOPBAR ================= */
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 25px;
+background:white;
+box-shadow:0 2px 10px rgba(0,0,0,0.08);
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+/* 🔥 BIG & PREMIUM BRAND NAME */
+.brand{
+font-weight:900;
+color:#2563eb;
+font-size:34px;
+letter-spacing:2px;
+text-transform:uppercase;
+text-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.menu{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.menu a{
+text-decoration:none;
+color:#333;
+font-size:14px;
+transition:0.3s;
+}
+
+.menu a:hover{
+color:#2563eb;
+}
+
+/* ================= CART BUTTON ================= */
+.cart-btn{
+background:#2563eb;
+color:white;
+padding:8px 14px;
+border-radius:10px;
+cursor:pointer;
+font-size:14px;
+display:flex;
+align-items:center;
+gap:6px;
+transition:0.3s;
+}
+
+.cart-btn:hover{
+background:#1e40af;
+transform:scale(1.05);
+}
+
+.cart-btn span{
+background:white;
+color:#2563eb;
+padding:2px 7px;
+border-radius:50%;
+font-size:12px;
+font-weight:bold;
+}
+
+/* ================= HERO ================= */
+.hero{
+background:linear-gradient(135deg,#2563eb,#1e40af);
+color:white;
+text-align:center;
+padding:90px 20px;
+}
+
+.hero h1{
+font-size:34px;
+margin-bottom:12px;
+font-weight:bold;
+}
+
+.hero p{
+max-width:700px;
+margin:auto;
+opacity:0.9;
+font-size:15px;
+line-height:1.6;
+}
+
+.cta{
+display:inline-block;
+margin-top:22px;
+background:white;
+color:#2563eb;
+padding:12px 22px;
+border-radius:10px;
+text-decoration:none;
+font-weight:bold;
+transition:0.3s;
+}
+
+.cta:hover{
+transform:scale(1.05);
+}
+
+/* ================= PRODUCTS ================= */
+.container{
+padding:25px;
+max-width:1200px;
+margin:auto;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:22px;
+}
+
+/* CARD */
+.card{
+background:white;
+border-radius:14px;
+overflow:hidden;
+box-shadow:0 5px 18px rgba(0,0,0,0.08);
+text-align:center;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+}
+
+.card img{
+width:100%;
+height:190px;
+object-fit:cover;
+background:#eee;
+}
+
+.card h3{
+margin:10px 0 5px;
+font-size:16px;
+}
+
+.card p{
+color:#2563eb;
+font-weight:bold;
+margin:5px 0;
+}
+
+/* BUTTON */
+.card button{
+width:100%;
+padding:11px;
+background:#2563eb;
+color:white;
+border:none;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+}
+
+.card button:hover{
+background:#1e40af;
+}
+
+/* ================= FOOTER ================= */
+.footer{
+background:#0f172a;
+color:white;
+padding:50px 20px;
+margin-top:50px;
+}
+
+.footer-container{
+max-width:900px;
+margin:auto;
+text-align:center;
+}
+
+.footer h2{
+color:#2563eb;
+margin-bottom:10px;
+}
+
+.footer p{
+color:#cbd5e1;
+font-size:14px;
+line-height:1.7;
+}
+
+/* ================= CONTACT POPUP ================= */
+.contact-box{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+justify-content:center;
+align-items:center;
+z-index:2000;
+}
+
+.contact-content{
+background:white;
+padding:22px;
+border-radius:12px;
+text-align:center;
+width:260px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.contact-content button{
+margin-top:12px;
+padding:9px 16px;
+border:none;
+background:#2563eb;
+color:white;
+cursor:pointer;
+border-radius:6px;
+transition:0.3s;
+}
+
+.contact-content button:hover{
+background:#1e40af;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:768px){
+
+.brand{
+font-size:26px;
+}
+
+.hero h1{
+font-size:26px;
+}
+
+.menu{
+gap:10px;
+}
+
+.cart-btn{
+padding:7px 10px;
+font-size:13px;
+}
+
+.card img{
+height:170px;
+}
+
+}

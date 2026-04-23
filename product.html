@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#f5f7fb;
+}
+
+/* TOPBAR */
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 20px;
+background:white;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.brand{
+font-weight:900;
+font-size:26px;
+color:#2563eb;
+}
+
+/* CONTAINER */
+.product-container{
+max-width:900px;
+margin:30px auto;
+background:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* IMAGE */
+#mainImg{
+width:100%;
+height:300px;
+object-fit:cover;
+border-radius:10px;
+}
+
+/* SLIDER BUTTONS */
+.slider-btns{
+display:flex;
+justify-content:center;
+gap:10px;
+margin-top:10px;
+}
+
+.slider-btns button{
+padding:8px 15px;
+border:none;
+background:#2563eb;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* TEXT */
+h2{
+margin-top:15px;
+}
+
+#desc{
+color:#555;
+margin:10px 0;
+}
+
+#price{
+color:#2563eb;
+}
+
+/* BUTTON */
+.buy-btn{
+width:100%;
+padding:12px;
+background:#2563eb;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+margin-top:15px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+    <div class="brand">PhotoHome</div>
+</div>
+
+<!-- PRODUCT -->
+<div class="product-container">
+
+    <!-- IMAGE -->
+    <img id="mainImg" src="">
+
+    <!-- SLIDER -->
+    <div class="slider-btns">
+        <button onclick="prevImg()">⬅</button>
+        <button onclick="nextImg()">➡</button>
+    </div>
+
+    <!-- INFO -->
+    <h2 id="name">Product Name</h2>
+    <p id="desc">Description</p>
+    <h3 id="price">Rs 0</h3>
+
+    <button class="buy-btn" onclick="addToCartSingle()">Add To Cart</button>
+
+</div>
+
+<!-- JS FILE -->
+<script src="script.js"></script>
+
+</body>
+</html>
